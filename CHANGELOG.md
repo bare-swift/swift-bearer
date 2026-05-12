@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/).
+
+## [0.1.0] - 2026-05-12
+
+### Added
+- `Bearer.parseAuthorization(_ headerValue: String) throws(BearerError) -> String` — RFC 6750 § 2 Authorization header parser. Case-insensitive scheme; whitespace tolerant; validates the `b64token` grammar.
+- `Bearer.serializeAuthorization(_ token: String) throws(BearerError) -> String` — Authorization header serializer.
+- `Bearer.parseWWWAuthenticate(_ headerValue: String) throws(BearerError) -> Challenge` — RFC 6750 § 3 / RFC 7235 § 2.2 challenge parser. Quoted-string + token auth-param values, with backslash-escape inside quoted strings.
+- `Bearer.Challenge` value type with `realm`, `scope`, `error`, `errorDescription`, `errorURI` properties.
+- `BearerError` typed-throws enum (5 cases: `invalidScheme`, `invalidTokenCharacter`, `emptyToken`, `malformedChallenge`, `duplicateParameter`).
+- 24 tests across 4 suites covering RFC 6750 worked examples, case-insensitivity, full-grammar tokens, all-parameters parse, bearer-only (no params), unknown-param ignoring, escaped quotes, and error paths.
+
+### Dependencies
+None (besides swift-docc-plugin at build time).
+
+### Limitations (out of scope for v0.1)
+- JWT-specific parsing (use swift-jwt-verify).
+- OAuth 2.0 flows.
+- Form-encoded body / URI-query token transports (§ 2.2 / § 2.3).
