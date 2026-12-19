@@ -7,7 +7,7 @@ Part of the [bare-swift](https://github.com/bare-swift) ecosystem.
 ## Install
 
 ```swift
-.package(url: "https://github.com/bare-swift/swift-bearer.git", from: "0.1.0")
+.package(url: "https://github.com/bare-swift/swift-bearer.git", from: "1.0.0")
 ```
 
 Then depend on the `Bearer` product:
@@ -56,7 +56,7 @@ None (besides swift-docc-plugin at build time). The package is pure-Swift and Fo
 
 The bearer token is treated as opaque — its internal structure (JWT, OAuth opaque, etc.) is the caller's responsibility. Use `swift-jwt-verify` for JWT verification.
 
-## Out of scope for v0.1
+## Out of scope
 
 - JWT-specific parsing (use swift-jwt-verify).
 - OAuth 2.0 flows (token endpoint, refresh, PKCE).

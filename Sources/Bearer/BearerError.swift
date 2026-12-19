@@ -2,6 +2,9 @@
 // Copyright (c) 2026 The bare-swift Project Authors.
 
 /// Errors thrown by ``Bearer`` parsing / serialization.
+///
+/// This enum is not frozen: a later minor release may add cases. Include a
+/// `default:` case when you `switch` over it.
 public enum BearerError: Error, Equatable, Sendable {
     /// `Authorization:` header did not begin with the case-insensitive
     /// `Bearer ` scheme, or `WWW-Authenticate:` likewise.
